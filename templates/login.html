@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantSitting — Accedi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde-scuro: #3a5a40;
+      --verde-medio: #6a9b7e;
+      --verde-pallido: #c8dfc8;
+      --menta: #e8f3e8;
+      --crema: #f7f4ef;
+      --testo: #2e3d2e;
+      --grigio: #8a9a8a;
+    }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--crema);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem 2.8rem;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 48px rgba(58,90,64,0.10);
+      animation: fadeUp 0.6s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .logo { text-align: center; margin-bottom: 2rem; }
+    /* VASO CON MONSTERA SVG */
+    .logo svg { width: 90px; height: 110px; margin-bottom: 0.8rem; }
+    .logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2rem;
+      color: var(--verde-scuro);
+      letter-spacing: 0.04em;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      color: var(--grigio);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+    .divider { width: 36px; height: 1px; background: var(--verde-pallido); margin: 0 auto 2rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    label {
+      display: block;
+      font-size: 0.70rem;
+      font-weight: 500;
+      color: var(--verde-medio);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--verde-pallido);
+      border-radius: 12px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--testo);
+      background: var(--menta);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus { border-color: var(--verde-medio); background: white; }
+    input::placeholder { color: var(--grigio); }
+    .btn {
+      width: 100%;
+      padding: 0.88rem;
+      background: var(--verde-scuro);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: var(--verde-medio); transform: translateY(-1px); }
+    .link-sotto {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: 0.82rem;
+      color: var(--grigio);
+    }
+    .link-sotto a {
+      color: var(--verde-scuro);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--verde-pallido);
+    }
+    .link-sotto a:hover { border-color: var(--verde-scuro); }
+    .flash {
+      background: #fff0f0; border: 1px solid #fbb; color: #c0392b;
+      border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.82rem;
+      margin-bottom: 1.2rem; text-align: center;
+    }
+    .flash.success { background: var(--menta); border-color: var(--verde-pallido); color: var(--verde-scuro); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <!-- Vaso con Monstera -->
+      <svg viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- Vaso -->
+        <path d="M28 72 Q25 95 20 102 L70 102 Q65 95 62 72 Z" fill="#c8a882"/>
+        <ellipse cx="45" cy="72" rx="17" ry="5" fill="#b8956e"/>
+        <rect x="22" y="100" width="46" height="6" rx="3" fill="#b8956e"/>
+        <!-- Terra -->
+        <ellipse cx="45" cy="72" rx="16" ry="4" fill="#5c4033"/>
+        <!-- Stelo centrale -->
+        <line x1="45" y1="72" x2="45" y2="42" stroke="#3a5a40" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Foglia sinistra grande (con buco monstera) -->
+        <g transform="translate(45,50)">
+          <path d="M0 0 C-5 -8 -22 -12 -28 -5 C-34 2 -28 14 -18 16 C-10 18 -2 10 0 0Z" fill="#4a7c55"/>
+          <!-- buco monstera -->
+          <ellipse cx="-16" cy="4" rx="5" ry="4" fill="#e8f3e8" opacity="0.9"/>
+          <ellipse cx="-10" cy="-4" rx="3.5" ry="3" fill="#e8f3e8" opacity="0.9"/>
+          <!-- nervatura -->
+          <path d="M0 0 C-8 2 -20 4 -26 2" stroke="#3a5a40" stroke-width="1" fill="none"/>
+        </g>
+        <!-- Foglia destra media -->
+        <g transform="translate(45,46)">
+          <path d="M0 0 C4 -6 20 -8 24 -2 C28 4 22 14 13 15 C6 16 1 8 0 0Z" fill="#5a8f65"/>
+          <!-- buco monstera -->
+          <ellipse cx="14" cy="4" rx="4" ry="3.5" fill="#e8f3e8" opacity="0.9"/>
+          <!-- nervatura -->
+          <path d="M0 0 C7 2 17 4 22 2" stroke="#3a5a40" stroke-width="1" fill="none"/>
+        </g>
+        <!-- Fogliolina piccola in alto -->
+        <g transform="translate(45,42)">
+          <path d="M0 0 C-2 -5 -12 -10 -14 -6 C-16 -2 -10 6 -4 6 C-1 6 0 3 0 0Z" fill="#6aaa75"/>
+        </g>
+      </svg>
+      <h1>PlantSitting</h1>
+      <p>Le tue piante in buone mani</p>
+    </div>
+    <div class="divider"></div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="il tuo username" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">Accedi</button>
+    </form>
+
+    <p class="link-sotto">
+      Non hai un account? <a href="/registrazione">Registrati</a>
+    </p>
+  </div>
+</body>
+</html>

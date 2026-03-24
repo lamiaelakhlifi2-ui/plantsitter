@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantSitting — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+
+
+.badge {
+  background: #e05555;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.15rem 0.45rem;
+  margin-left: auto;
+}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde-scuro: #3a5a40;
+      --verde-medio: #6a9b7e;
+      --verde-pallido: #c8dfc8;
+      --menta: #e8f3e8;
+      --crema: #f7f4ef;
+      --testo: #2e3d2e;
+      --grigio: #8a9a8a;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--crema);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: white;
+      padding: 1.1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--verde-pallido);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--verde-scuro);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo svg { width: 24px; height: 30px; }
+
+    .nav-logout {
+      font-size: 0.75rem;
+      color: var(--grigio);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+    .nav-logout:hover { color: var(--verde-scuro); }
+
+    /* CONTAINER */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* SALUTO */
+    .saluto {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .saluto-piccolo {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .saluto h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2.4rem;
+      color: var(--verde-scuro);
+      line-height: 1.1;
+    }
+
+    .saluto h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--verde-pallido);
+      margin: 1rem auto 0;
+    }
+
+    /* GRIGLIA CARD */
+    .griglia {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.4rem 1.2rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      border: 1px solid rgba(200, 223, 200, 0.4);
+      transition: all 0.25s;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.10s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.20s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      border-color: var(--verde-pallido);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(58,90,64,0.08);
+    }
+
+    .card-large {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.2rem;
+      background: var(--menta);
+      border-color: var(--verde-pallido);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--menta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-large .card-icon {
+      width: 52px;
+      height: 52px;
+      background: white;
+      border-radius: 14px;
+    }
+
+    .card-icon svg { width: 26px; height: 26px; }
+    .card-large .card-icon svg { width: 32px; height: 32px; }
+
+    .card-testi { display: flex; flex-direction: column; gap: 0.2rem; }
+
+    .card-titolo {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--testo);
+      letter-spacing: 0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.74rem;
+      color: var(--grigio);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* FLASH */
+    .flash {
+      background: var(--menta);
+      border: 1px solid var(--verde-pallido);
+      color: var(--verde-scuro);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-size: 0.82rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 18 Q6 25 4 28 L20 28 Q18 25 16 18Z" fill="#c8a882"/>
+      <ellipse cx="12" cy="18" rx="5" ry="1.8" fill="#5c4033"/>
+      <line x1="12" y1="18" x2="12" y2="9" stroke="#3a5a40" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 13 C9 9 3 8 2 12 C1 16 5 19 9 18 C11 17 12 15 12 13Z" fill="#4a7c55"/>
+      <path d="M12 12 C15 8 21 8 22 12 C23 16 19 19 15 18 C13 17 12 15 12 12Z" fill="#5a8f65"/>
+    </svg>
+    PlantSitting
+  </div>
+  <a href="/logout" class="nav-logout">esci →</a>
+</nav>
+
+<div class="container">
+
+  {% with messages = get_flashed_messages() %}
+    {% for msg in messages %}
+      <div class="flash">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="saluto">
+    <p class="saluto-piccolo">bentornata/o</p>
+    <h1><em>{{ username }}</em></h1>
+    <div class="divider"></div>
+  </div>
+
+  <div class="griglia">
+
+    <!-- PROFILO -->
+    <a href="/profilo" class="card card-large">
+      <div class="card-icon">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="12" r="6" fill="#c8a882"/>
+          <path d="M6 28 C6 20 10 17 16 17 C22 17 26 20 26 28Z" fill="#6a9b7e" opacity="0.6"/>
+          <path d="M16 7 C14 4 10 4 9 7 C8 10 11 12 14 11 C15 11 16 9 16 7Z" fill="#4a7c55"/>
+          <path d="M16 7 C18 4 22 4 23 7 C24 10 21 12 18 11 C17 11 16 9 16 7Z" fill="#5a8f65"/>
+        </svg>
+      </div>
+      <div class="card-testi">
+        <div class="card-titolo">Il mio profilo</div>
+        <div class="card-desc">{{ ruolo }} · gestisci il tuo account</div>
+      </div>
+    </a>
+
+    <!-- LE MIE PIANTE -->
+    <a href="/le_mie_piante" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 20 Q9 23 7 25 L19 25 Q17 23 16 20Z" fill="#c8a882"/>
+          <ellipse cx="13" cy="20" rx="4" ry="1.5" fill="#5c4033"/>
+          <line x1="13" y1="20" x2="13" y2="12" stroke="#3a5a40" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M13 16 C10 12 5 11 4 14 C3 17 6 20 9 20 C11 20 13 18 13 16Z" fill="#4a7c55"/>
+          <ellipse cx="7" cy="17" rx="2.5" ry="2" fill="#e8f3e8" opacity="0.9"/>
+          <path d="M13 14 C16 10 21 10 22 13 C23 16 20 20 17 20 C15 20 13 17 13 14Z" fill="#5a8f65"/>
+          <ellipse cx="19" cy="16" rx="2" ry="1.8" fill="#e8f3e8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="card-testi">
+        <div class="card-titolo">Le mie piante</div>
+        <div class="card-desc">gestisci il giardino</div>
+      </div>
+    </a>
+
+    <!-- PRENOTA -->
+    <a href="/nuova-prenotazione" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="7" width="20" height="16" rx="3" fill="#6a9b7e" opacity="0.2"/>
+          <rect x="3" y="7" width="20" height="6" rx="3" fill="#3a5a40" opacity="0.25"/>
+          <rect x="6" y="17" width="3" height="3" rx="1" fill="#3a5a40" opacity="0.4"/>
+          <rect x="11" y="17" width="3" height="3" rx="1" fill="#3a5a40" opacity="0.4"/>
+          <rect x="16" y="17" width="3" height="3" rx="1" fill="#4a7c55" opacity="0.7"/>
+          <path d="M13 2 C11 0 8 0 7 2 C6 4 8 6 10 5 C12 5 13 3 13 2Z" fill="#4a7c55"/>
+          <path d="M13 2 C15 0 18 0 19 2 C20 4 18 6 16 5 C14 5 13 3 13 2Z" fill="#5a8f65"/>
+        </svg>
+      </div>
+      <div class="card-testi">
+        <div class="card-titolo">Prenota</div>
+        <div class="card-desc">trova un plantsitter</div>
+      </div>
+    </a>
+
+    <!-- RICHIESTE -->
+    <!-- RICHIESTE -->
+<a href="/messaggi" class="card">
+  <div class="card-icon">
+    <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="7" width="22" height="14" rx="3" fill="#6a9b7e" opacity="0.2"/>
+      <path d="M2 9 L13 16 L24 9" stroke="#3a5a40" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M21 3 C20 1 17 1 16 3 C15 5 17 6 19 6 C20 5 21 4 21 3Z" fill="#4a7c55"/>
+      <path d="M21 3 C22 1 25 1 25 3 C25 5 23 6 22 6 C21 5 21 4 21 3Z" fill="#5a8f65"/>
+    </svg>
+  </div>
+  <div class="card-testi">
+    <div class="card-titolo">
+      Messaggi
+      {% if msg_non_letti > 0 %}
+        <span class="badge">{{ msg_non_letti }}</span>
+      {% endif %}
+    </div>
+    <div class="card-desc">
+      {% if msg_non_letti > 0 %}
+        {{ msg_non_letti }} non letti
+      {% else %}
+        nessun messaggio nuovo
+      {% endif %}
+    </div>
+  </div>
+</a>
+
+    <!-- I MIEI LAVORI -->
+    <a href="/miei-lavori" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="13" r="10" fill="#6a9b7e" opacity="0.15"/>
+          <path d="M7 13 L11 17 L19 9" stroke="#3a5a40" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 3 C20 1 17 2 17 4 C17 6 19 7 21 6 C22 5 21 4 21 3Z" fill="#4a7c55"/>
+        </svg>
+      </div>
+      <div class="card-testi">
+        <div class="card-titolo">I miei lavori</div>
+        <div class="card-desc">piante che curi</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+</body>
+</html>

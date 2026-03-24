@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantSitting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde-scuro: #3a5a40;
+      --verde-medio: #6a9b7e;
+      --verde-pallido: #c8dfc8;
+      --menta: #e8f3e8;
+      --crema: #f7f4ef;
+      --testo: #2e3d2e;
+      --grigio: #8a9a8a;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Jost', sans-serif;
+      background: var(--crema);
+      overflow: hidden;
+    }
+
+    /* SLIDESHOW */
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100vh;
+      transition: transform 0.6s cubic-bezier(0.77,0,0.175,1);
+    }
+
+    .slide {
+      width: 33.333%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-1 { background: var(--crema); }
+    .slide-2 { background: var(--menta); }
+    .slide-3 { background: #f0ede8; }
+
+    /* ILLUSTRAZIONI SVG */
+    .illustrazione {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .illustrazione svg {
+      width: min(280px, 70vw);
+      height: auto;
+      animation: floatUp 3s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* TESTO */
+    .testo { text-align: center; margin-bottom: 2rem; }
+
+    .testo h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      color: var(--verde-scuro);
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .testo h2 em {
+      font-style: italic;
+      color: var(--verde-medio);
+    }
+
+    .testo p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--grigio);
+      line-height: 1.7;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* BOTTOM NAV */
+    .bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* DOTS */
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--verde-pallido);
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: var(--verde-scuro);
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    /* BOTTONE */
+    .btn {
+      width: 100%;
+      max-width: 320px;
+      padding: 1rem;
+      background: var(--verde-scuro);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .btn:hover { background: var(--verde-medio); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--grigio);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 0.5rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* SKIP in alto a destra */
+    .skip {
+      position: fixed;
+      top: 1.5rem; right: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--grigio);
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      background: none;
+      border: none;
+      letter-spacing: 0.05em;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+<button class="skip" onclick="goToLogin()">Salta →</button>
+
+<div class="slides" id="slides">
+
+  <!-- SLIDE 1 — Benvenuto -->
+  <div class="slide slide-1">
+    <div class="illustrazione">
+      <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Vaso piccolo centrato -->
+        <path d="M108 210 Q103 232 98 240 L162 240 Q157 232 152 210 Z" fill="#c8a882"/>
+        <ellipse cx="130" cy="210" rx="24" ry="7" fill="#b8956e"/>
+        <rect x="96" y="238" width="68" height="9" rx="4.5" fill="#b8956e"/>
+        <ellipse cx="130" cy="210" rx="22" ry="6" fill="#5c4033"/>
+        <!-- Stelo -->
+        <line x1="130" y1="210" x2="130" y2="148" stroke="#3a5a40" stroke-width="3" stroke-linecap="round"/>
+        <!-- Foglia sx -->
+        <path d="M130 172 C120 156 95 150 84 160 C73 170 80 188 94 191 C108 194 124 182 130 172Z" fill="#4a7c55"/>
+        <ellipse cx="95" cy="176" rx="8" ry="6" fill="#e8f3e8" opacity="0.85"/>
+        <ellipse cx="107" cy="165" rx="6" ry="5" fill="#e8f3e8" opacity="0.85"/>
+        <path d="M130 172 C112 174 90 178 80 171" stroke="#3a5a40" stroke-width="1.2" fill="none"/>
+        <!-- Foglia dx -->
+        <path d="M130 164 C140 148 168 143 177 155 C186 167 176 184 163 187 C151 190 134 174 130 164Z" fill="#5a8f65"/>
+        <ellipse cx="164" cy="172" rx="8" ry="6" fill="#e8f3e8" opacity="0.85"/>
+        <ellipse cx="153" cy="161" rx="6" ry="5" fill="#e8f3e8" opacity="0.85"/>
+        <path d="M130 164 C146 167 166 171 175 163" stroke="#3a5a40" stroke-width="1.2" fill="none"/>
+        <!-- Fogliolina top sx -->
+        <path d="M130 155 C123 141 105 135 102 143 C99 151 108 162 118 161 C125 160 129 157 130 155Z" fill="#6aaa75"/>
+        <!-- Fogliolina top dx -->
+        <path d="M130 151 C137 137 155 133 157 142 C159 151 149 161 140 160 C133 159 130 155 130 151Z" fill="#7ab880"/>
+      </svg>
+    </div>
+
+    <div class="testo">
+      <h2>Le tue piante<br><em>in buone mani</em></h2>
+      <p>PlantSitting mette in contatto chi ama le piante con chi può prendersene cura mentre sei lontano.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <div class="dot active" id="d0"></div>
+        <div class="dot" id="d1"></div>
+        <div class="dot" id="d2"></div>
+      </div>
+      <button class="btn" onclick="nextSlide()">Avanti</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — Come funziona -->
+  <div class="slide slide-2">
+    <div class="illustrazione">
+      <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Due vasi piccoli -->
+        <!-- Vaso sx -->
+        <path d="M62 195 Q58 210 54 217 L98 217 Q94 210 90 195 Z" fill="#c8a882"/>
+        <ellipse cx="76" cy="195" rx="14" ry="4" fill="#b8956e"/>
+        <rect x="52" y="215" width="48" height="7" rx="3.5" fill="#b8956e"/>
+        <ellipse cx="76" cy="195" rx="13" ry="3.5" fill="#5c4033"/>
+        <line x1="76" y1="195" x2="76" y2="162" stroke="#3a5a40" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M76 178 C69 167 52 163 46 170 C40 177 46 190 57 192 C66 194 74 184 76 178Z" fill="#4a7c55"/>
+        <ellipse cx="54" cy="182" rx="6" ry="5" fill="#c8dfc8" opacity="0.9"/>
+        <path d="M76 173 C87 166 101 165 104 173 C107 181 100 192 90 193 C81 194 76 184 76 173Z" fill="#5a8f65"/>
+        <ellipse cx="92" cy="181" rx="5" ry="4" fill="#c8dfc8" opacity="0.9"/>
+
+        <!-- Vaso dx -->
+        <path d="M162 195 Q158 210 154 217 L198 217 Q194 210 190 195 Z" fill="#d4b896"/>
+        <ellipse cx="176" cy="195" rx="14" ry="4" fill="#c4a07a"/>
+        <rect x="152" y="215" width="48" height="7" rx="3.5" fill="#c4a07a"/>
+        <ellipse cx="176" cy="195" rx="13" ry="3.5" fill="#6b4c3b"/>
+        <line x1="176" y1="195" x2="176" y2="155" stroke="#3a5a40" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="171" y="155" width="10" height="38" rx="5" fill="#5a9060"/>
+        <rect x="158" y="164" width="8" height="22" rx="4" fill="#5a9060"/>
+        <path d="M158 169 Q166 169 166 176" stroke="#5a9060" stroke-width="2.5" fill="none"/>
+        <rect x="186" y="167" width="8" height="18" rx="4" fill="#5a9060"/>
+        <path d="M186 172 Q178 172 178 179" stroke="#5a9060" stroke-width="2.5" fill="none"/>
+
+        <!-- Cuoricino -->
+        <path d="M130 165 C130 165 120 156 120 150 C120 145 124 143 127 145 C128.5 146 130 149 130 149 C130 149 131.5 146 133 145 C136 143 140 145 140 150 C140 156 130 165 130 165Z" fill="#e8a0a0" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="testo">
+      <h2>Trova il tuo<br><em>plantsitter</em></h2>
+      <p>Registra le tue piante, scegli un plantsitter di fiducia e parti in vacanza senza pensieri.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <div class="dot" id="d0b"></div>
+        <div class="dot active" id="d1b"></div>
+        <div class="dot" id="d2b"></div>
+      </div>
+      <button class="btn" onclick="nextSlide()">Avanti</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — Inizia -->
+  <div class="slide slide-3">
+    <div class="illustrazione">
+      <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Vaso piccolo con monstera -->
+        <path d="M108 218 Q103 236 98 244 L162 244 Q157 236 152 218 Z" fill="#c8a882"/>
+        <ellipse cx="130" cy="218" rx="24" ry="7" fill="#b8956e"/>
+        <rect x="96" y="242" width="68" height="9" rx="4.5" fill="#b8956e"/>
+        <ellipse cx="130" cy="218" rx="22" ry="6" fill="#5c4033"/>
+        <path d="M130 218 Q128 195 130 155" stroke="#3a5a40" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Foglie -->
+        <path d="M130 185 C118 167 88 161 78 173 C68 185 77 204 93 206 C109 208 124 194 130 185Z" fill="#4a7c55"/>
+        <ellipse cx="90" cy="191" rx="10" ry="7" fill="#f0ede8" opacity="0.8"/>
+        <ellipse cx="104" cy="179" rx="7" ry="5.5" fill="#f0ede8" opacity="0.8"/>
+        <path d="M130 185 C110 188 84 192 74 183" stroke="#3a5a40" stroke-width="1.2" fill="none"/>
+        <path d="M130 174 C143 156 174 150 183 164 C192 178 181 197 165 199 C150 201 134 183 130 174Z" fill="#5a8f65"/>
+        <ellipse cx="167" cy="181" rx="9" ry="7" fill="#f0ede8" opacity="0.8"/>
+        <ellipse cx="154" cy="168" rx="7" ry="5.5" fill="#f0ede8" opacity="0.8"/>
+        <path d="M130 174 C148 177 170 181 181 171" stroke="#3a5a40" stroke-width="1.2" fill="none"/>
+        <path d="M130 162 C121 146 100 140 96 150 C92 160 102 172 115 171 C124 170 129 165 130 162Z" fill="#6aaa75"/>
+        <ellipse cx="105" cy="157" rx="7" ry="5" fill="#f0ede8" opacity="0.8"/>
+        <path d="M130 158 C140 142 161 138 164 148 C167 158 156 169 144 168 C136 167 130 162 130 158Z" fill="#7ab880"/>
+        <ellipse cx="153" cy="153" rx="6" ry="4.5" fill="#f0ede8" opacity="0.8"/>
+        <text x="60" y="130" font-size="14" opacity="0.35">✦</text>
+        <text x="190" y="118" font-size="10" opacity="0.28">✦</text>
+        <text x="50" y="185" font-size="9" opacity="0.22">✦</text>
+      </svg>
+    </div>
+
+    <div class="testo">
+      <h2>Pronto a<br><em>iniziare?</em></h2>
+      <p>Unisciti alla community di amanti delle piante. Registrati gratis e trova subito il tuo plantsitter.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <div class="dot" id="d0c"></div>
+        <div class="dot" id="d1c"></div>
+        <div class="dot active" id="d2c"></div>
+      </div>
+      <a href="/registrazione" class="btn">Registrati gratis</a>
+      <a href="/login" class="btn-ghost">Ho già un account</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+
+  function nextSlide() {
+    if (current < 2) {
+      current++;
+      document.getElementById('slides').style.transform = `translateX(-${current * 33.333}%)`;
+      updateDots();
+    }
+  }
+
+  function goToLogin() {
+    window.location.href = '/login';
+  }
+
+  function updateDots() {
+    const labels = ['d0','d1','d2'];
+    const suffixes = ['','b','c'];
+    suffixes.forEach((s, si) => {
+      labels.forEach((id, i) => {
+        const el = document.getElementById(id + s);
+        if (el) el.className = 'dot' + (i === current ? ' active' : '');
+      });
+    });
+  }
+
+  // Swipe su mobile
+  let startX = 0;
+  document.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (diff > 50 && current < 2) { current++; }
+    else if (diff < -50 && current > 0) { current--; }
+    document.getElementById('slides').style.transform = `translateX(-${current * 33.333}%)`;
+    updateDots();
+  });
+</script>
+
+</body>
+</html>
