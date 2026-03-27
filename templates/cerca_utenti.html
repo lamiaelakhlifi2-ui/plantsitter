@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantSitting — Cerca Utenti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde-scuro: #3a5a40;
+      --verde-medio: #6a9b7e;
+      --verde-pallido: #c8dfc8;
+      --menta: #e8f3e8;
+      --crema: #f7f4ef;
+      --testo: #2e3d2e;
+      --grigio: #8a9a8a;
+    }
+    body { font-family: 'Jost', sans-serif; background: var(--crema); min-height: 100vh; }
+    nav {
+      background: white; padding: 1.1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--verde-pallido);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400;
+      color: var(--verde-scuro); letter-spacing: 0.03em;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo svg { width: 24px; height: 30px; }
+    .nav-back {
+      font-size: 0.75rem; color: var(--grigio); text-decoration: none;
+      letter-spacing: 0.08em; font-weight: 300; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--verde-scuro); }
+    .container { max-width: 480px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .saluto { margin-bottom: 2rem; text-align: center; }
+    .saluto-piccolo {
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--verde-medio); font-weight: 500; margin-bottom: 0.4rem;
+    }
+    .saluto h1 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: 2.4rem; color: var(--verde-scuro); line-height: 1.1;
+    }
+    .divider { width: 36px; height: 1px; background: var(--verde-pallido); margin: 1rem auto 1.8rem; }
+
+    /* BARRA DI RICERCA */
+    .search-form { display: flex; gap: 0.6rem; margin-bottom: 1.8rem; }
+    .search-form input {
+      flex: 1; padding: 0.8rem 1rem;
+      border: 1.5px solid var(--verde-pallido); border-radius: 14px;
+      font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300;
+      color: var(--testo); background: white; outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-form input:focus { border-color: var(--verde-medio); }
+    .search-form input::placeholder { color: var(--grigio); }
+    .search-form button {
+      padding: 0.8rem 1.2rem; background: var(--verde-scuro); color: white;
+      border: none; border-radius: 14px; font-family: 'Jost', sans-serif;
+      font-size: 0.85rem; font-weight: 500; cursor: pointer;
+      transition: background 0.2s, transform 0.15s; white-space: nowrap;
+    }
+    .search-form button:hover { background: var(--verde-medio); transform: translateY(-1px); }
+
+    /* CARD UTENTE — identica a messaggi.html */
+    .utente-card {
+      background: white; border-radius: 16px; padding: 1.2rem 1.4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid rgba(200,223,200,0.4); margin-bottom: 0.8rem;
+      transition: all 0.2s; text-decoration: none;
+      animation: fadeUp 0.4s ease both;
+    }
+    .utente-card:hover {
+      border-color: var(--verde-pallido); transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(58,90,64,0.07);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .utente-info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .utente-nome { font-size: 0.95rem; font-weight: 500; color: var(--testo); }
+    .utente-ruolo { font-size: 0.72rem; color: var(--grigio); font-weight: 300; }
+    .utente-arrow { font-size: 0.75rem; color: var(--grigio); }
+    .vuoto { text-align: center; color: var(--grigio); font-size: 0.85rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 18 Q6 25 4 28 L20 28 Q18 25 16 18Z" fill="#c8a882"/>
+      <ellipse cx="12" cy="18" rx="5" ry="1.8" fill="#5c4033"/>
+      <line x1="12" y1="18" x2="12" y2="9" stroke="#3a5a40" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 13 C9 9 3 8 2 12 C1 16 5 19 9 18 C11 17 12 15 12 13Z" fill="#4a7c55"/>
+      <path d="M12 12 C15 8 21 8 22 12 C23 16 19 19 15 18 C13 17 12 15 12 12Z" fill="#5a8f65"/>
+    </svg>
+    PlantSitting
+  </div>
+  <a href="/dashboard" class="nav-back">← dashboard</a>
+</nav>
+
+<div class="container">
+
+  <div class="saluto">
+    <p class="saluto-piccolo">community</p>
+    <h1>Cerca utenti</h1>
+    <div class="divider"></div>
+  </div>
+
+  <form class="search-form" method="POST" action="/cerca_utenti">
+    <input type="text" name="query" placeholder="Cerca per username..." value="{{ query }}">
+    <button type="submit">🔍 Cerca</button>
+  </form>
+
+  {% if risultati %}
+    {% for u in risultati %}
+    <a href="/profilo/{{ u.id }}" class="utente-card">
+      <div class="utente-info">
+        <span class="utente-nome">{{ u.username }}</span>
+        <span class="utente-ruolo">{{ u.ruolo }}</span>
+      </div>
+      <span class="utente-arrow">→</span>
+    </a>
+    {% endfor %}
+  {% elif query %}
+    <p class="vuoto">Nessun utente trovato per "{{ query }}".</p>
+  {% endif %}
+
+</div>
+</body>
+</html>

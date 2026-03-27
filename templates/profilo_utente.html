@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profilo di {{ utente.username }}</h2>
+
+<p><strong>Username:</strong> {{ utente.username }}</p>
+<p><strong>Ruolo:</strong> {{ utente.ruolo }}</p>
+
+<!-- Bottone per aprire la chat -->
+<a href="{{ url_for('chat', altro_id=utente.id) }}">
+    <button>Invia messaggio</button>
+</a>
+
+{% endblock %}

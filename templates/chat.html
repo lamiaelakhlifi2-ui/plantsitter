@@ -1,0 +1,638 @@
+{% extends 'base.html' %}
+
+{% block title %}Chat con {{ altro[1] }}{% endblock %}
+
+{% block back %}
+<a href="/messaggi" class="nav-back">← messaggi</a>
+{% endblock %}
+
+{% block content %}
+
+<style>
+  /* ── OVERRIDE CONTAINER base.html ── */
+  .container {
+    max-width: 600px;
+    padding: 0;
+    height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── INTESTAZIONE CHAT ── */
+  .chat-header {
+    padding: 1.4rem 1.8rem 1.2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--verde-pallido);
+    background: white;
+    flex-shrink: 0;
+  }
+  .chat-header-piccolo {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .chat-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.9rem;
+    color: var(--verde-scuro);
+    line-height: 1;
+  }
+  .chat-header h2 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .chat-header-divider {
+    width: 28px;
+    height: 1px;
+    background: var(--verde-pallido);
+    margin: 0.7rem auto 0;
+  }
+
+  /* ── BOX MESSAGGI ── */
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    background: var(--crema);
+    scroll-behavior: smooth;
+  }
+  .chat-box::-webkit-scrollbar { width: 4px; }
+  .chat-box::-webkit-scrollbar-track { background: transparent; }
+  .chat-box::-webkit-scrollbar-thumb { background: var(--verde-pallido); border-radius: 4px; }
+
+  /* ── MESSAGGIO ── */
+  .messaggio {
+    display: flex;
+    flex-direction: column;
+    max-width: 72%;
+    gap: 0.2rem;
+    animation: msgIn 0.25s ease both;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .mio   { align-self: flex-end; align-items: flex-end; }
+  .altrui { align-self: flex-start; align-items: flex-start; }
+
+  .bolla {
+    padding: 0.75rem 1.05rem;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+    max-width: 100%;
+  }
+  .mio .bolla {
+    background: var(--verde-scuro);
+    color: white;
+    border-bottom-right-radius: 5px;
+  }
+  .altrui .bolla {
+    background: rgba(156, 192, 166, 0.926);
+    color: var(--testo);
+    border: 1px solid rgba(200,223,200,0.6);
+    border-bottom-left-radius: 5px;
+  }
+
+  /* foto nel messaggio */
+  .bolla img {
+    display: block;
+    max-width: 220px;
+    max-height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-top: 0.3rem;
+  }
+  .bolla img:first-child { margin-top: 0; }
+
+  .ts {
+    font-size: 0.65rem;
+    color: var(--grigio);
+    font-weight: 300;
+    padding: 0 0.3rem;
+  }
+
+  /* ── SEPARATORE DATA ── */
+  .data-sep {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--grigio);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .data-sep::before, .data-sep::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--verde-pallido);
+  }
+
+  /* ── AREA INPUT ── */
+  .chat-footer {
+    background: white;
+    border-top: 1px solid var(--verde-pallido);
+    padding: 0.9rem 1.2rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  /* Preview foto selezionate */
+  .preview-foto {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+    display: none;
+  }
+  .preview-foto.attivo { display: flex; }
+  .preview-thumb {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--verde-pallido);
+  }
+  .preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .preview-thumb .rimuovi {
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 16px; height: 16px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    line-height: 1;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+  }
+
+  .btn-icona {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1.5px solid var(--verde-pallido);
+    background: var(--menta);
+    color: var(--verde-scuro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-icona:hover {
+    background: var(--verde-pallido);
+    border-color: var(--verde-medio);
+  }
+
+  #msg-input {
+    flex: 1;
+    padding: 0.72rem 1rem;
+    border: 1.5px solid var(--verde-pallido);
+    border-radius: 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--testo);
+    background: var(--menta);
+    outline: none;
+    resize: none;
+    max-height: 120px;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.4;
+  }
+  #msg-input:focus {
+    border-color: var(--verde-medio);
+    background: white;
+  }
+  #msg-input::placeholder { color: var(--grigio); }
+
+  .btn-invia {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--verde-scuro);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-invia:hover { background: var(--verde-medio); transform: translateY(-1px); }
+  .btn-invia svg { width: 18px; height: 18px; }
+
+  /* ── EMOJI PICKER ── */
+  .emoji-panel {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 1.2rem;
+    background: white;
+    border: 1.5px solid var(--verde-pallido);
+    border-radius: 18px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 8px 32px rgba(58,90,64,0.13);
+    display: none;
+    flex-direction: column;
+    gap: 0.6rem;
+    z-index: 100;
+    width: 280px;
+    animation: emojiIn 0.2s ease both;
+  }
+  @keyframes emojiIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .emoji-panel.aperto { display: flex; }
+  .emoji-panel-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--verde-pallido);
+  }
+  .emoji-categorie {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .emoji-cat-btn {
+    padding: 0.25rem 0.55rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    border: 1px solid var(--verde-pallido);
+    background: var(--menta);
+    color: var(--grigio);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .emoji-cat-btn.attiva {
+    background: var(--verde-scuro);
+    color: white;
+    border-color: var(--verde-scuro);
+  }
+  .emoji-griglia {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .emoji-griglia::-webkit-scrollbar { width: 3px; }
+  .emoji-griglia::-webkit-scrollbar-thumb { background: var(--verde-pallido); border-radius: 3px; }
+  .emoji-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .emoji-btn:hover { background: var(--menta); }
+
+  /* input file nascosto */
+  #foto-input { display: none; }
+
+  /* vuoto */
+  .chat-vuoto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    opacity: 0.5;
+  }
+  .chat-vuoto svg { width: 60px; height: 60px; }
+  .chat-vuoto p {
+    font-size: 0.82rem;
+    color: var(--grigio);
+    font-weight: 300;
+    text-align: center;
+  }
+</style>
+
+<div class="chat-header">
+  <p class="chat-header-piccolo">conversazione con</p>
+  <h2><em>{{ altro[1] }}</em></h2>
+  <div class="chat-header-divider"></div>
+</div>
+
+<div class="chat-box" id="chat-box"
+     data-altro-id="{{ altro[0] }}"
+     data-mio-id="{{ session['user_id'] }}">
+
+  {% if not messaggi %}
+  <div class="chat-vuoto" id="chat-vuoto">
+    <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 46 Q17 56 14 58 L46 58 Q43 56 40 46Z" fill="#c8a882" opacity="0.6"/>
+      <ellipse cx="30" cy="46" rx="10" ry="3" fill="#5c4033" opacity="0.5"/>
+      <line x1="30" y1="46" x2="30" y2="28" stroke="#3a5a40" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M30 36 C24 28 12 26 10 32 C8 38 16 44 24 42 C28 41 30 38 30 36Z" fill="#4a7c55" opacity="0.5"/>
+      <path d="M30 33 C36 25 48 24 50 30 C52 36 44 42 36 40 C32 39 30 36 30 33Z" fill="#5a8f65" opacity="0.5"/>
+    </svg>
+    <p>Nessun messaggio ancora.<br>Saluta {{ altro[1] }}! 🌿</p>
+  </div>
+  {% endif %}
+
+  {% for msg in messaggi %}
+    <div class="messaggio {% if msg[2] == session['user_id'] %}mio{% else %}altrui{% endif %}">
+      <div class="bolla">
+        {% if msg[3] %}
+          <img src="{{ msg[3] }}" alt="foto">
+        {% endif %}
+        {% if msg[0] %}{{ msg[0] }}{% endif %}
+      </div>
+      <span class="ts">{{ msg[1] }}</span>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- FOOTER INPUT -->
+<div class="chat-footer">
+
+  <!-- Preview foto -->
+  <div class="preview-foto" id="preview-foto"></div>
+
+  <!-- Emoji panel -->
+  <div class="emoji-panel" id="emoji-panel">
+    <div class="emoji-panel-label">Inserisci emoji</div>
+    <div class="emoji-categorie" id="emoji-categorie"></div>
+    <div class="emoji-griglia" id="emoji-griglia"></div>
+  </div>
+
+  <div class="input-row">
+    <!-- Bottone emoji -->
+    <button class="btn-icona" id="btn-emoji" title="Emoji">🌿</button>
+
+    <!-- Bottone foto -->
+    <button class="btn-icona" id="btn-foto" title="Invia foto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21,15 16,10 5,21"/>
+      </svg>
+    </button>
+    <input type="file" id="foto-input" accept="image/*" multiple>
+
+    <!-- Textarea -->
+    <textarea id="msg-input" rows="1" placeholder="Scrivi un messaggio…"></textarea>
+
+    <!-- Invia -->
+    <button class="btn-invia" id="btn-invia" title="Invia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ── DATI ──
+const chatBox   = document.getElementById('chat-box');
+const ALTRO_ID  = parseInt(chatBox.dataset.altroId);
+const MIO_ID    = parseInt(chatBox.dataset.mioId);
+const msgInput  = document.getElementById('msg-input');
+const btnInvia  = document.getElementById('btn-invia');
+const btnEmoji  = document.getElementById('btn-emoji');
+const btnFoto   = document.getElementById('btn-foto');
+const fotoInput = document.getElementById('foto-input');
+const previewEl = document.getElementById('preview-foto');
+const emojiPanel= document.getElementById('emoji-panel');
+let lastCount   = {{ messaggi|length }};
+let fotoPending = []; // {file, dataUrl}
+
+// ── AUTO-RESIZE TEXTAREA ──
+msgInput.addEventListener('input', () => {
+  msgInput.style.height = 'auto';
+  msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+});
+
+// ── SCROLL ──
+function scrollBottom(force = false) {
+  if (force || chatBox.scrollHeight - chatBox.scrollTop <= chatBox.clientHeight + 80) {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+}
+scrollBottom(true);
+
+// ── CREA ELEMENTO MESSAGGIO ──
+function creaMex(m) {
+  const isMio = m.mittente_id === MIO_ID;
+  const wrap  = document.createElement('div');
+  wrap.className = 'messaggio ' + (isMio ? 'mio' : 'altrui');
+
+  const bolla = document.createElement('div');
+  bolla.className = 'bolla';
+
+  if (m.foto_url) {
+    const img = document.createElement('img');
+    img.src = m.foto_url;
+    img.alt = 'foto';
+    bolla.appendChild(img);
+  }
+  if (m.testo) {
+    const t = document.createElement('span');
+    t.textContent = m.testo;
+    bolla.appendChild(t);
+  }
+
+  const ts = document.createElement('span');
+  ts.className = 'ts';
+  ts.textContent = m.ts;
+
+  wrap.appendChild(bolla);
+  wrap.appendChild(ts);
+  return wrap;
+}
+
+// ── CARICA MESSAGGI (polling) ──
+async function caricaMex() {
+  try {
+    const res  = await fetch('/api/messaggi/' + ALTRO_ID);
+    const msgs = await res.json();
+    if (msgs.length !== lastCount) {
+      chatBox.innerHTML = '';
+      msgs.forEach(m => chatBox.appendChild(creaMex(m)));
+      scrollBottom(true);
+      lastCount = msgs.length;
+    }
+  } catch(e) { console.error(e); }
+}
+
+// ── INVIA ──
+async function inviaMex() {
+  const testo = msgInput.value.trim();
+  if (!testo && fotoPending.length === 0) return;
+
+  msgInput.value = '';
+  msgInput.style.height = 'auto';
+
+  // Aggiungi messaggio ottimistico
+  const vuoto = document.getElementById('chat-vuoto');
+  if (vuoto) vuoto.remove();
+
+  // Se ci sono foto, inviale prima
+  for (const f of fotoPending) {
+    const fd = new FormData();
+    fd.append('foto', f.file);
+    fd.append('destinatario_id', ALTRO_ID);
+    try {
+      await fetch('/api/invia_foto', { method: 'POST', body: fd });
+    } catch(e) { console.error(e); }
+  }
+  fotoPending = [];
+  previewEl.innerHTML = '';
+  previewEl.classList.remove('attivo');
+
+  // Poi invia testo
+  if (testo) {
+    try {
+      await fetch('/api/invia_messaggio', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ testo, destinatario_id: ALTRO_ID })
+      });
+    } catch(e) { console.error(e); }
+  }
+
+  await caricaMex();
+}
+
+btnInvia.addEventListener('click', inviaMex);
+msgInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); inviaMex(); }
+});
+
+// ── FOTO UPLOAD ──
+btnFoto.addEventListener('click', () => fotoInput.click());
+fotoInput.addEventListener('change', () => {
+  const files = Array.from(fotoInput.files);
+  if (!files.length) return;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      fotoPending.push({ file, dataUrl: e.target.result });
+      renderPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+  fotoInput.value = '';
+});
+
+function renderPreview() {
+  previewEl.innerHTML = '';
+  fotoPending.forEach((f, i) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'preview-thumb';
+    const img  = document.createElement('img');
+    img.src = f.dataUrl;
+    const btn  = document.createElement('button');
+    btn.className = 'rimuovi';
+    btn.textContent = '×';
+    btn.addEventListener('click', () => {
+      fotoPending.splice(i, 1);
+      renderPreview();
+    });
+    thumb.appendChild(img);
+    thumb.appendChild(btn);
+    previewEl.appendChild(thumb);
+  });
+  previewEl.classList.toggle('attivo', fotoPending.length > 0);
+}
+
+// ── EMOJI PICKER ──
+const EMOJI_CAT = {
+  '🌿 Natura': ['🌿','🌱','🪴','🌵','🌾','🍀','🌸','🌺','🌻','🌼','🌷','🌳','🌲','🍃','🍂','🍁','🌴','🎋','🎍','🪨','🌊','☀️','🌙','⭐','🌈','❄️','🔥','💧','🌬️','⛅'],
+  '😊 Emozioni': ['😊','😄','😍','🥰','😎','🤩','😌','😇','🤗','😏','😅','😂','🥹','😢','😤','😮','🥺','🙏','👍','❤️','💚','💛','🧡','💙','🤍','✨','💫','🎉','🎊','🥳'],
+  '🪴 Cose': ['🪴','🌿','💐','🫙','🧺','🫖','☕','🍵','🌿','🧤','🔑','📮','💌','📷','🎵','🎶','📚','🖊️','🧹','🪣','💦','🪟','🏡','🌅','🕯️','🫶','🌙','⏰','🗓️','✅'],
+};
+
+const cats     = Object.keys(EMOJI_CAT);
+const catEl    = document.getElementById('emoji-categorie');
+const grigliaEl= document.getElementById('emoji-griglia');
+let catAttiva  = cats[0];
+
+function renderCategorie() {
+  catEl.innerHTML = '';
+  cats.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'emoji-cat-btn' + (c === catAttiva ? ' attiva' : '');
+    btn.textContent = c.split(' ')[0];
+    btn.title = c.split(' ').slice(1).join(' ');
+    btn.addEventListener('click', () => { catAttiva = c; renderCategorie(); renderEmoji(); });
+    catEl.appendChild(btn);
+  });
+}
+
+function renderEmoji() {
+  grigliaEl.innerHTML = '';
+  EMOJI_CAT[catAttiva].forEach(em => {
+    const btn = document.createElement('button');
+    btn.className = 'emoji-btn';
+    btn.textContent = em;
+    btn.addEventListener('click', () => {
+      const pos = msgInput.selectionStart;
+      const val = msgInput.value;
+      msgInput.value = val.slice(0, pos) + em + val.slice(pos);
+      msgInput.focus();
+      msgInput.selectionStart = msgInput.selectionEnd = pos + em.length;
+    });
+    grigliaEl.appendChild(btn);
+  });
+}
+
+btnEmoji.addEventListener('click', e => {
+  e.stopPropagation();
+  const aperto = emojiPanel.classList.toggle('aperto');
+  if (aperto) { renderCategorie(); renderEmoji(); }
+});
+
+document.addEventListener('click', e => {
+  if (!emojiPanel.contains(e.target) && e.target !== btnEmoji) {
+    emojiPanel.classList.remove('aperto');
+  }
+});
+
+// ── POLLING ──
+setInterval(caricaMex, 2500);
+</script>
+
+{% endblock %}

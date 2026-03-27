@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cerca utenti{% endblock %}
+
+{% block content %}
+<h2>Cerca utenti</h2>
+
+<form method="get" action="{{ url_for('utenti') }}">
+    <input type="text" name="q" placeholder="Nome utente..." value="{{ request.args.get('q', '') }}">
+    <button type="submit">Cerca</button>
+</form>
+
+<ul>
+    {% for u in utenti %}
+        <li>
+            <a href="{{ url_for('profilo_utente', utente_id=u['id']) }}">
+                {{ u['username'] }} ({{ u['ruolo'] }})
+            </a>
+        </li>
+    {% else %}
+        <li>Nessun utente trovato.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
